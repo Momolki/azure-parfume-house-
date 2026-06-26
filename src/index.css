@@ -1,0 +1,158 @@
+@import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800;900&family=El+Messiri:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Tajawal", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "El Messiri", "Tajawal", serif;
+  --font-serif: "Amiri", serif;
+  --color-gold-50: #fbf7ee;
+  --color-gold-100: #423318; /* نص أساسي داكن */
+  --color-gold-200: #6a5739; /* نص ثانوي */
+  --color-gold-300: #936c22; /* نص التمييز / الأسعار */
+  --color-gold-400: #a87a28; /* الذهبي الأساسي */
+  --color-gold-500: #8a5f1d; /* ذهبي داكن */
+  --color-gold-600: #6e4a16;
+  --color-ink-900: #ffffff; /* خلفية الصفحة */
+  --color-ink-800: #f7f2ea; /* البطاقات */
+  --color-ink-700: #f0e8d8; /* أسطح متداخلة */
+  --color-ink-600: #e8dcc7; /* حدود فاتحة */
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #fbf7ef;
+  color: #423318;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f0e8d8;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#b8893b, #8a5f1d);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a87a28;
+}
+
+::selection {
+  background: #ecd9ad;
+  color: #2a2014;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-fade-in {
+  animation: fadeIn 0.5s ease both;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-scale-in {
+  animation: scaleIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.animate-slide-in {
+  animation: slideInRight 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.text-gold-gradient {
+  background: linear-gradient(
+    120deg,
+    #5b4626 0%,
+    #a87a28 40%,
+    #7a571d 70%,
+    #b8893b 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
